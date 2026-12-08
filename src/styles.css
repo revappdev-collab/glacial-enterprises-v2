@@ -1,0 +1,306 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@font-face {
+  font-family: "Address Sans Pro";
+  src: url("./fonts/AddressSansPro-Bold.ttf") format("truetype");
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme inline {
+  --radius: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-dark: var(--primary-dark);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-dim: var(--dim);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-ink: var(--ink);
+  --color-ice: var(--ice);
+  --color-surface: var(--surface);
+  --color-border: var(--border-light);
+  --color-border-dark: var(--border-dark);
+  --color-input: var(--border-light);
+  --color-ring: var(--primary);
+
+  --font-display: "Address Sans Pro", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0px;
+  --brand-blue: #0000ff;
+  --brand-ice: #40ffff;
+  --primary: #0000ff;
+  --primary-foreground: #ffffff;
+  --primary-dark: #0000cc;
+  --accent: #40ffff;
+  --accent-foreground: #0b1220;
+  --ice: #40ffff;
+  --ink: #0b1220;
+  --surface: #ffffff;
+  --background: #f7fcff;
+  --foreground: #0b1220;
+  --card: #ffffff;
+  --card-foreground: #0b1220;
+  --popover: #ffffff;
+  --popover-foreground: #0b1220;
+  --secondary: #eef4fa;
+  --secondary-foreground: #0b1220;
+  --muted: #eef4fa;
+  --muted-foreground: #5b6573;
+  --dim: #8b95a3;
+  --destructive: #c62828;
+  --destructive-foreground: #ffffff;
+  --success: #1b7a4a;
+  --warning: #c56a00;
+  --danger: #c62828;
+  --border-light: #d7e1ea;
+  --border-dark: #d7e1ea;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0b1220;
+  --sidebar-primary: #0000ff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eef4fa;
+  --sidebar-accent-foreground: #0b1220;
+  --sidebar-border: #d7e1ea;
+  --sidebar-ring: #0000ff;
+}
+
+@layer base {
+  * {
+    border-color: var(--border-light);
+    scrollbar-width: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+  }
+
+  html,
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  input,
+  textarea,
+  select {
+    color-scheme: light;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    transition-duration: 220ms;
+    transition-timing-function: ease;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes splash-bar {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes splash-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes frost-pulse {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+@keyframes check-pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mascot-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes mascot-enter {
+  0% {
+    opacity: 0;
+    transform: translate(48%, 112%) rotate(-10deg);
+  }
+  68% {
+    opacity: 1;
+    transform: translate(-4%, -4%) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes mascot-idle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.onboard-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 40, 0.08) 0%,
+    rgba(0, 0, 80, 0.28) 42%,
+    rgba(0, 0, 140, 0.78) 68%,
+    rgba(0, 0, 180, 0.94) 100%
+  );
+}
+
+.splash-overlay {
+  background: linear-gradient(
+    165deg,
+    rgba(64, 255, 255, 0.42) 0%,
+    rgba(0, 0, 255, 0.58) 42%,
+    rgba(0, 0, 140, 0.88) 100%
+  );
+}
+
+.animate-mascot-float {
+  animation: mascot-float 3.2s ease-in-out infinite;
+}
+
+.animate-mascot-enter {
+  animation: mascot-enter 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-mascot-idle {
+  animation: mascot-idle 3s ease-in-out 0.95s infinite;
+}
+
+.animate-splash-in {
+  animation: splash-in 420ms ease-out both;
+}
+
+.animate-frost {
+  animation: frost-pulse 2.2s ease-out infinite;
+}
+
+.animate-splash-bar {
+  animation: splash-bar 5.2s ease-out both;
+  transform-origin: left center;
+}
+
+.animate-check {
+  animation: check-pop 320ms ease-out both;
+}
+
+.animate-fade-up {
+  animation: fade-up 280ms ease-out both;
+}
+
+.logo-on-dark {
+  mix-blend-mode: screen;
+}
+
+.logo-on-light {
+  mix-blend-mode: multiply;
+}
+
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  font-family: inherit;
+  z-index: 0;
+}
